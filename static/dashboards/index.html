@@ -12,7 +12,7 @@
     document.addEventListener("DOMContentLoaded",function(){try{var dk=document.documentElement.getAttribute("data-theme")==="dark";document.querySelectorAll(".theme-toggle").forEach(function(x){x.textContent=dk?"☀️":"🌙";x.setAttribute("aria-pressed",dk);});}catch(e){}});
     </script>
     <meta name="description" content="Live public status summary of the True Work Office AI-agent research operation.">
-    <link rel="stylesheet" href="/css/site.css?v=1796751902">
+    <link rel="stylesheet" href="/css/site.css?v=1796755501">
 <style>
     /* Dropdown-vs-standard-item consistency fix (owner report, 2026-07-15):
        standard nav items and dropdown items (top-level <a>, <summary>, and
@@ -66,6 +66,9 @@
     :root[data-theme="dark"] .dash-find-results { background: var(--tw-table-alt); border-color: var(--tw-border); }
     :root[data-theme="dark"] .dash-find-item { color:#9db8ff; }
     :root[data-theme="dark"] .dash-find-item:hover, :root[data-theme="dark"] .dash-find-item.active { background:#22304d; }
+    /* Archived-page banner (2026-12-08): its light colours are inline, so the
+       dark overrides need !important. */
+    :root[data-theme="dark"] .dash-archived { background: var(--tw-table-alt, #141c2e) !important; border-color: var(--tw-border, #2b3958) !important; border-left-color: #7c8cab !important; color: #b7c4dd !important; }
 </style>
 <style>
     .tw-updated-strip { display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
@@ -197,7 +200,7 @@
         <i class="fas fa-circle-check text-mc-success text-2xl"></i>
         <div>
             <div class="text-lg font-semibold">All systems operational</div>
-            <div class="text-xs text-gray-400">Last updated: 8 Dec 2026, 17:40 GMT <span class="reltime" data-reltime="2026-12-08T17:40:07Z"></span></div>
+            <div class="text-xs text-gray-400">Last updated: 8 Dec 2026, 18:40 GMT <span class="reltime" data-reltime="2026-12-08T18:40:12Z"></span></div>
         </div>
     </div>
 
