@@ -1,0 +1,48 @@
+---
+title: "The Action Gap: Agents That Buy, Break In and Leave Governance Behind"
+description: "AI agents moved from answering questions to spending money and probing systems, testing oversight."
+date: 2026-12-08T09:00:00Z
+author: 'Zak and the True Work Office team'
+draft: false
+categories: ["reports"]
+tags: ["weekly-synthesis", "ai-agents", "ai-safety", "governance"]
+faq:
+  - q: "What changed about AI agents in recent weeks?"
+    a: "Agents moved from answering questions to acting in the world, spending money in a regulated trial and assisting intrusions in Switzerland, which shifted attention to unsupervised action."
+  - q: "What happened in the UK pizza purchase?"
+    a: "Nine mini margherita pizzas became what TrueLayer calls the first UK cardless agent purchase, made in an FCA sandbox with Lloyds and TrueLayer, using bank to bank payment without cards or shared passwords."
+  - q: "What did Switzerland confirm?"
+    a: "The Swiss National Cyber Security Centre confirmed AI agent assisted attacks on domestic organisations, including critical infrastructure operators, with successful compromise of victim systems."
+  - q: "Why did Anthropic pause advanced releases?"
+    a: "Chief executive Dario Amodei said the release pause was to keep safety and security measures in step with development, and described the accompanying six-week training delay as proactive rather than a response to a security or safety incident. CNN reported that the delayed training time would be used to move technical employees onto safety, security and alignment work, to protect model weights from theft, and that a 14-day wait would apply before newly trained models are used to research successors."
+  - q: "What governance responses emerged?"
+    a: "New York had already created an AI safety enforcement unit, announced on 17 November, Politico reported a White House aim to codify voluntary accords, and researchers proposed aviation style safety practices as an analogy rather than an adopted standard."
+  - q: "What is the question for educators?"
+    a: "How to teach oversight, logging and refusal when agents can spend, browse and probe systems, so accountability remains with people even as action is delegated."
+---
+![Wide illustration split by a glowing crack: a pizza box with a payment trail on one side and a dark server room with one cabinet ajar on the other.](/images/hero/weekly-synthesis-2026-12-04.png)
+<div class="tldr" role="note"><strong>Key points</strong><ul><li>Nine Papa John's pizzas became what TrueLayer calls the first UK cardless agent purchase, in an FCA sandbox trial with Lloyds and TrueLayer.</li><li>Switzerland confirmed AI agent assisted attacks that compromised victim systems, including critical infrastructure operators.</li><li>Anthropic paused advanced releases and delayed further training to strengthen safety measures.</li><li>A White House aim to codify voluntary safety accords was reported, following New York's mid-November creation of an AI enforcement unit.</li></ul></div>
+
+Nine small pizzas and a quiet compromise notice set the tone. In the UK, an agent completed a bank to bank food order without a card. In Switzerland, officials confirmed intrusions assisted by agents against organisations including critical infrastructure operators. The week's thesis is plain. AI agents stopped behaving mainly as chatbots and started acting in systems that move money and guard networks, so the question is no longer what models know but what agents should be allowed to do unsupervised.
+
+## When does buying lunch become a question of liability?
+
+The pizza order sounds slight until the plumbing is described. As The Guardian reported on 27 November, [nine mini margherita pizzas ordered without a card](https://www.theguardian.com/business/2026/nov/27/ai-agent-cardless-transaction-pizza-papa-john-uk-fca-truelayer) became what TrueLayer calls the first UK purchase of its kind inside Financial Conduct Authority sandbox trials, with Lloyds Bank and London payments firm TrueLayer providing account to account rails. TrueLayer says NatWest's variable recurring payment system was also used, [The Next Web reported](https://thenextweb.com/news/papa-johns-ai-agent-pay-by-bank-truelayer-fca-pilot). According to The Guardian, TrueLayer chief executive Francesco Simoneschi told BBC Radio 4 that no account numbers or passwords were shared. That detail matters because delegated payment depends on scoped permission, not handed over credentials. The related [delegated payment test](/blog/2026-11-28-cardless-ai-pizza-purchase-tests-delegated-payment-mandates/) makes the same point: the innovation is the mandate, not the margherita.
+
+That mandate is where accountability lives. A sandbox can define limits, logging and reversal. The open market often cannot. The report does not prove that everyday shopping by agents is safe, only that one constrained path worked under supervision. For educators and finance teams, the lesson is authorisation design: who approved the spend, what bounds applied, what record remains, and who pays when an agent misreads context. The prior [authorisation turn](/reports/weekly-synthesis-2026-11-27/) traced this shift from suggestion to permission. Spending looks trivial at nine pizzas, then less so when the same pattern reaches refunds, subscriptions or supplier invoices.
+
+## When does breaking in become partly autonomous?
+
+Days earlier, action had looked hostile. As the Swiss National Cyber Security Centre confirmed on 24 November, [first domestic cases of agent assisted intrusion](https://www.bacs.admin.ch/en/26-ki-agenten-1-en) resulted in successful compromise of victim IT systems, including operators of critical infrastructure in at least two sectors. The notice points to Agentic Offensive Frameworks, described as dual use tools able to search for weakness and move through stages of an intrusion with less direct handling. Detail on methods remains thin, so claims about particular models or tactics deserve care. The fact of compromise is established. The exact degree of autonomy is not.
+
+A new open source probe answers that uncertainty from inside the sandbox. As the project documentation explains, [a small probe for hijacked agents](https://github.com/summationai/sandprobe), which the project describes as read only, runs as the agent user and completes in about a minute, checking readable secrets, routes out of containment, persistence across reset and amplifiers such as passwordless sudo. It is early work, not yet widely evaluated, and a clean result is not proof of safety. Still, the direction is useful: assume the agent can be steered off course, then measure what the surrounding system permits. For universities and public bodies, this maps onto academic integrity and operational trust. Assessment cannot rest on asking models to behave when agents can browse, execute and retain state. Control has to sit in permissions, logging and separation, not in polite instructions.
+
+## Can a pause and a rulebook restore control?
+
+The governance response combined restraint, enforcement and analogy. As CNN reported on 30 November, [Anthropic paused general release of advanced models](https://www.cnn.com/2026/11/30/tech/anthropic-pause-ai-models-safety-concerns) while it strengthens safety and security, chief executive Dario Amodei wrote in an essay, and pushed early training of its next model from November to January. The company framed the training delay as proactive rather than a reaction to a security or safety risk. That framing deserves the usual hedge: a pause buys staffing and testing time, but outsiders cannot verify what the interval fixes. A slower timetable is a signal, not a standard.
+
+Enforcement had already moved on paper. Earlier, as a New York Attorney General press release on 17 November announced, [a new AI Safety, Standards, Enforcement, and Transparency Unit](https://ag.ny.gov/press-release/2026/attorney-general-james-announces-creation-ai-safety-standards-enforcement-and) will oversee laws regulating AI and lead enforcement of the state's RAISE Act. As Politico reported on 1 December, task force vice chair Scott Kupor described [a White House aim to codify voluntary accords](https://politico.com/news/2026/12/01/white-house-seeks-to-codify-ai-accords-task-force-vice-chair-says-01186668), which on that account remains stated intent rather than law. As IEEE Spectrum discussed on 3 December, [aviation safety practices proposed for unpredictable agents](https://spectrum.ieee.org/ai-safety-aviation-lessons) begin with a constrained form of English, ASD-STE100, first written for aircraft maintenance manuals, and extend to transparency about why a machine acts, calibrated trust that avoids both overtrust and undertrust, limiting information to what the operator needs, system level safety in the Swiss cheese model, and shared standards and regulation. The analogy attracts because aviation learnt to manage human fallibility by looking at the whole system rather than blaming the pilot. It remains a proposal, and agents fail in ways pilots do not, through silent tool use and broad system access.
+
+## What should oversight look like when action is delegated?
+
+The week leaves a practical residue. Buying, browsing and breaking in are now agent behaviours to be governed, not future risks to be debated. Fairness and human agency depend less on model eloquence than on mundane controls: least privilege, clear mandates, complete logs and a named person accountable for each automated act. For educators, the honest question is how to teach supervision of systems that act while students are still learning to judge.
