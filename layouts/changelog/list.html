@@ -12,7 +12,7 @@
             <span class="meta">{{ .Date.Format "2 Jan 2006" }}</span>
             &nbsp;·&nbsp;<span class="meta">{{ humanize .Section }}</span><br>
             <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            {{ if .Params.description }}<br><small>{{ .Params.description }}</small>{{ end }}
+            {{ if .Description }}<br><small>{{ .Description }}</small>{{ end }}
         </li>
     {{ end }}
     </ul>
