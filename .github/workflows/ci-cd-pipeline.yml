@@ -67,9 +67,43 @@ jobs:
     needs: [validate, build-hugo]
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
-    
-    steps:
+    outputs:
+      deployed: ${{ steps.push.outputs.deployed }}
+    env:
+      LAST_TRY: "false"
+
+    # Shared by deploy, deploy-2 and deploy-3 (YAML anchor). Added 2026-12-24:
+    # some GitHub runners cannot open a connection to Hostinger at all, and
+    # every retry on that runner then times out too. All 29 failed deploys
+    # between 16 and 24 Dec were connection timeouts; of 60 recent runs, 5 of
+    # 8 on AWS-hosted runners failed and 0 of 50 on Azure-hosted ones. So test
+    # the connection first and hand over to a NEW runner when it is blocked.
+    # See memory/2026-12-24-deploy-fresh-runner.md.
+    steps: &deploy_steps
+      - name: Check this runner can reach Hostinger
+        id: reach
+        env:
+          HOSTINGER_SERVER: ${{ secrets.HOSTINGER_SERVER }}
+          HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT }}
+        run: |
+          for try in 1 2 3; do
+            if timeout 15 bash -c ': < "/dev/tcp/$0/$1"' "$HOSTINGER_SERVER" "${HOSTINGER_PORT:-65002}" 2>/dev/null; then
+              echo "Hostinger reachable on try $try"
+              echo "proceed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 5
+          done
+          if [ "$LAST_TRY" = "true" ]; then
+            echo "Hostinger not reachable; last runner, so using the long retry loop"
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::This runner cannot reach Hostinger; handing over to a fresh runner"
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.reach.outputs.proceed == 'true'
         with:
           # fetch-depth: 0 (added 2026-07-09): hugo.toml now sets
           # enableGitInfo = true so .Lastmod comes from each file's real
@@ -80,17 +114,21 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Hugo
+        if: steps.reach.outputs.proceed == 'true'
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: "0.164.0"  # pinned 2026-07-08: reproducible builds; was latest (unpinned). Bump deliberately with a local test build.
+          hugo-version: "0.173.0"  # pinned 2026-07-08: reproducible builds; was latest (unpinned). Bump deliberately with a local test build.
           extended: true
 
       - name: Build Hugo Site
+        if: steps.reach.outputs.proceed == 'true'
         env:
           TZ: Europe/London  # see build-hugo job above; keep identical
         run: hugo --minify --gc
       
       - name: Deploy to Hostinger
+        id: push
+        if: steps.reach.outputs.proceed == 'true'
         env:
           HOSTINGER_SERVER: ${{ secrets.HOSTINGER_SERVER }}
           HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
@@ -162,4 +200,26 @@ jobs:
             attempt=$((attempt + 1))
           done
 
+          echo "deployed=true" >> "$GITHUB_OUTPUT"
           echo "✅ Deployed to Hostinger"
+
+  # Fresh runner, only when the one before could not reach Hostinger. A real
+  # deploy error fails its own job, which skips these and fails the run.
+  deploy-2:
+    needs: [deploy]
+    runs-on: ubuntu-latest
+    if: needs.deploy.outputs.deployed != 'true'
+    outputs:
+      deployed: ${{ steps.push.outputs.deployed }}
+    env:
+      LAST_TRY: "false"
+    steps: *deploy_steps
+
+  # Last runner: goes on to the full retry loop and fails loudly if it cannot.
+  deploy-3:
+    needs: [deploy-2]
+    runs-on: ubuntu-latest
+    if: needs.deploy-2.outputs.deployed != 'true'
+    env:
+      LAST_TRY: "true"
+    steps: *deploy_steps
