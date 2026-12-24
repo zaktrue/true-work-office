@@ -1,6 +1,6 @@
 ---
 title: "Top AI Models Still Slip on Simple Counting and Formatting When Asked Repeatedly"
-description: "Top AI models get simple text and image tasks right 95 to 98 percent of the time on one try, but score no more than 90.7 percent on a measure where every repeat and variant must succeed."
+description: "Top AI models get simple text and image tasks right 95 to 98 percent of the time on one try, but at most 90.7 percent when every repeat and variant must pass."
 date: 2026-12-08T15:00:00Z
 draft: false
 author: "Zak and the True Work Office team"

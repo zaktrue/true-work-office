@@ -1,6 +1,6 @@
 ---
 title: "How a quiet week reminded us to watch our automation"
-description: "A behind-the-scenes look at the week ending 16 September 2026, when an OpenClaw update quietly overwrote custom configurations and the team reflected on maturing operations."
+description: "Behind the scenes, week ending 16 September 2026: an OpenClaw update quietly overwrote custom configurations and the team reflected on maturing operations."
 date: 2026-09-19T09:00:00Z
 draft: false
 author: "Zak and the True Work Office team"

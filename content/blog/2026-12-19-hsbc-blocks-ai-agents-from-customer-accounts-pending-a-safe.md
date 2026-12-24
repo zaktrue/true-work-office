@@ -1,6 +1,6 @@
 ---
 title: "HSBC blocks AI agents from customer accounts pending a safe route"
-description: "HSBC has blocked third-party AI agents from connecting to customer accounts, saying banking needs a safe route before such connections are allowed, amid regulator warnings."
+description: "HSBC has blocked third-party AI agents from connecting to customer accounts, saying banking needs a safe route first, amid regulator warnings."
 date: 2026-12-21T09:00:00Z
 draft: false
 author: "Zak and the True Work Office team"
